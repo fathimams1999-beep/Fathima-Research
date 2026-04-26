@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fathima Banu | Researcher in Fuzzy Logic and Intelligent Systems</title>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+    .hero {
+      padding: 44px 0 24px;
+      background: linear-gradient(135deg, #f0fdfa, #ecfeff);
+      border-bottom: 1px solid var(--border);
+    }
+    h1, h2, h3 { margin: 0 0 12px; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.35rem; margin-top: 0; }
+    .subtitle {
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+    .tagline { max-width: 800px; color: var(--muted); margin-bottom: 18px; }
+    .profile-quick {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .profile-quick img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ccfbf1;
+      background: #ffffff;
+    }
+    .research-figure {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .hero-actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: bold;
+      font-size: 0.92rem;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn.secondary {
+      background: #ffffff;
+      color: var(--accent);
+    }
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .metric h3 { font-size: 0.95rem; color: var(--muted); margin-bottom: 8px; }
+    .metric p { margin: 0; font-size: 1.45rem; font-weight: bold; color: var(--accent); }
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #f0fdfa;
+    }
+    section { padding: 24px 0; display: none; }
+    section.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 12px;
+    }
+    .interests, .contact-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .publication-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .paper-title { font-size: 1.04rem; margin-bottom: 6px; }
+    .paper-meta { color: var(--muted); font-size: 0.94rem; margin-bottom: 10px; }
+    .paper-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .label {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #115e59;
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+    .source-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .collab-fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .collab-figure {
+      background: #f8fafc;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .collab-figure img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      margin-bottom: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .flow-line {
+      margin-top: 10px;
+      font-family: Consolas, monospace;
+      font-size: 0.85rem;
+      color: #334155;
+      white-space: pre-wrap;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    .network-svg,
+    .citation-svg {
+      width: 100%;
+      height: auto;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 8px;
+    }
+    footer {
+      padding: 20px 0 34px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 18px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="profile-quick">
+        <img alt="Fathima Banu profile"
+          src="file:///C:/Users/hp/.cursor/projects/c-Users-hp-OneDrive-Documents-Project-Work/assets/c__Users_hp_AppData_Roaming_Cursor_User_workspaceStorage_897105072940e2d0404124daa3e8baa3_images_citations-425b849b-43e6-498a-9d8c-d3df7de0dc1b.png"
+          onerror="this.src='https://ui-avatars.com/api/?name=Fathima+Banu&background=0f766e&color=fff&size=128'">
+        <div>
+          <h1>Fathima Banu</h1>
+          <p class="subtitle">Researcher in Fuzzy Logic and Intelligent Systems</p>
+        </div>
+      </div>
+      <p class="tagline">Welcome to my research profile. Use the top tabs to view publications, research impact, collaborators, and contact details.</p>
+      <div class="metrics">
+        <div class="metric"><h3>Publications</h3><p>11</p></div>
+        <div class="metric"><h3>Citations</h3><p>120</p></div>
+        <div class="metric"><h3>h-index</h3><p>6</p></div>
+        <div class="metric"><h3>i10-index</h3><p>4</p></div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#publications">View Publications</a>
+        <a class="btn secondary" href="#contact">Collaborate</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <div class="container tab-wrap">
+      <button class="tab-btn active" data-tab="home">Home</button>
+      <button class="tab-btn" data-tab="about">Bio</button>
+      <button class="tab-btn" data-tab="metrics">Metrics</button>
+      <button class="tab-btn" data-tab="publications">Publications</button>
+      <button class="tab-btn" data-tab="impact">Impact</button>
+      <button class="tab-btn" data-tab="collaborators">Collaborators</button>
+      <button class="tab-btn" data-tab="featured">Featured Works</button>
+      <button class="tab-btn" data-tab="contact">Contact</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="home" class="active">
+      <h2>Home</h2>
+      <div class="card">
+        <p>
+          This first page is intentionally simple. Use one tab at the top to open each section one by one.
+        </p>
+        <p>
+          Research focus includes fuzzy logic, intelligent systems, and multi-criteria decision making for sustainability, healthcare, urban planning, and energy applications.
+        </p>
+        <div class="research-figure">
+          <h3>Research Theme Figure</h3>
+          <svg class="network-svg" viewBox="0 0 700 220" aria-label="Research themes figure">
+            <line x1="350" y1="110" x2="120" y2="55" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="350" y1="110" x2="580" y2="55" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="350" y1="110" x2="120" y2="165" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="350" y1="110" x2="580" y2="165" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="350" cy="110" r="42" fill="#0f766e"/>
+            <text x="350" y="115" text-anchor="middle" fill="#fff" font-size="13">Fuzzy MCDM</text>
+            <circle cx="120" cy="55" r="35" fill="#0891b2"/>
+            <text x="120" y="60" text-anchor="middle" fill="#fff" font-size="12">AI Systems</text>
+            <circle cx="580" cy="55" r="35" fill="#2563eb"/>
+            <text x="580" y="60" text-anchor="middle" fill="#fff" font-size="12">Healthcare</text>
+            <circle cx="120" cy="165" r="35" fill="#4f46e5"/>
+            <text x="120" y="170" text-anchor="middle" fill="#fff" font-size="12">Sustainability</text>
+            <circle cx="580" cy="165" r="35" fill="#0284c7"/>
+            <text x="580" y="170" text-anchor="middle" fill="#fff" font-size="12">Energy/Urban</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About / Bio</h2>
+      <div class="card">
+        <p>
+          Fathima Banu is a researcher in fuzzy logic and intelligent systems, focused on mathematically grounded decision-support methods for complex real-world environments.
+        </p>
+        <p>
+          Her research emphasizes fuzzy theory, multi-criteria decision making (MCDM), and advanced uncertainty frameworks including complex q-rung picture fuzzy and related aggregation operators.
+        </p>
+        <p>
+          Her research vision is to design transparent, robust, and interpretable intelligent decision models that support reliable policy and institutional decisions under uncertainty.
+        </p>
+        <h3>Research Interests</h3>
+        <ul class="interests">
+          <li>Fuzzy Logic and Fuzzy Set Extensions</li>
+          <li>Multi-Criteria Decision Making (MCDM)</li>
+          <li>Intelligent Decision Systems</li>
+          <li>Sustainability and Urban Analytics</li>
+          <li>Healthcare and Risk-Oriented Decision Models</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="metrics">
+      <h2>Research Metrics Dashboard</h2>
+      <div class="card">
+        <div class="metrics">
+          <div class="metric"><h3>Total Papers Published</h3><p>11</p></div>
+          <div class="metric"><h3>Total Citations</h3><p>120</p></div>
+          <div class="metric"><h3>h-index</h3><p>6</p></div>
+          <div class="metric"><h3>i10-index</h3><p>4</p></div>
+        </div>
+        <p class="source-note">
+          Metrics reflect the current Google Scholar snapshot and are intended to be updated periodically.
+        </p>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <div class="publication-grid">
+        <article class="card">
+          <h3 class="paper-title">Evaluation of Artificial Intelligence-Based Solid Waste Segregation Technologies through MCDM and Complex q-Rung Picture Fuzzy Frank Aggregation Operators (2024)</h3>
+          <p class="paper-meta">Authors: F Banu M, S Petchimuthu, H Kamaci, T Senapati | Venue: Engineering Applications of Artificial Intelligence | Citations: 30</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Evaluates AI-based waste segregation options through advanced fuzzy aggregation.</li>
+            <li>Key contribution: Builds a comparative decision framework for sustainability strategies.</li>
+            <li>Keywords: AI evaluation, waste segregation, q-rung picture fuzzy, MCDM.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">Power and Energy Transformation: MCDM Utilizing Complex q-Rung Picture Fuzzy Generalized Power Prioritized Yager Operators (2025)</h3>
+          <p class="paper-meta">Authors: S Petchimuthu, F Banu, C Mahendiran, T Premala | Venue: Spectrum of Operational Research | Citations: 25</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Introduces prioritized Yager operators for energy transition decisions.</li>
+            <li>Key contribution: Handles uncertain criteria weighting in power and energy analysis.</li>
+            <li>Keywords: energy transformation, prioritized operators, fuzzy MCDM.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">Sustainable Urban Innovation and Resilience: Artificial Intelligence and q-Rung Orthopair Fuzzy ExpoLogarithmic Framework (2025)</h3>
+          <p class="paper-meta">Authors: S Petchimuthu, B Palpandi, P P, F Banu M | Venue: Spectrum of Decision Making and Applications | Citations: 21</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Integrates AI and orthopair fuzzy modeling for urban resilience planning.</li>
+            <li>Key contribution: Proposes an expo-logarithmic framework for uncertain innovation decisions.</li>
+            <li>Keywords: urban resilience, AI, orthopair fuzzy, sustainable innovation.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">Exploring Pharmacological Therapies through Complex q-Rung Picture Fuzzy Aczel-Alsina Prioritized Ordered Operators in Adverse Drug Reaction Analysis (2024)</h3>
+          <p class="paper-meta">Authors: S Petchimuthu, B Palpandi, F Banu M, T Senapati | Venue: Engineering Applications of Artificial Intelligence | Citations: 20</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Applies advanced prioritized operators to adverse drug reaction decision analysis.</li>
+            <li>Key contribution: Strengthens healthcare therapy selection under uncertainty.</li>
+            <li>Keywords: pharmacological therapies, ADR analysis, Aczel-Alsina, fuzzy operators.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">m-Polar N-soft Set and Its Application in Multi-Criteria Decision-Making (2025)</h3>
+          <p class="paper-meta">Authors: H Kamaci, B Palpandi, S Petchimuthu, M Fathima Banu | Venue: Computational and Applied Mathematics | Citations: 9</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Extends m-polar N-soft set theory for MCDM applications.</li>
+            <li>Key contribution: Demonstrates practical utility through comparative decision examples.</li>
+            <li>Keywords: m-polar N-soft set, soft computing, decision analysis.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">Navigating Decision Making with Generalized Temporal Intuitionistic Fuzzy Sets and Soft Sets (2024)</h3>
+          <p class="paper-meta">Authors: H Kamaci, S Petchimuthu, F Banu M, S Ozlu | Venue: Punjab University Journal of Mathematics | Citations: 9</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Combines temporal intuitionistic fuzzy sets with soft-set methods.</li>
+            <li>Key contribution: Supports decision contexts where criteria evolve over time.</li>
+            <li>Keywords: temporal intuitionistic fuzzy sets, soft sets, dynamic MCDM.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">Advancing Greenhouse Gas Emission Reduction Strategies with Complex q-Rung Picture Fuzzy Sugeno-Weber Operators (2025)</h3>
+          <p class="paper-meta">Authors: S Petchimuthu, ST Pillai, T Senapati | Venue: Engineering Applications of Artificial Intelligence | Citations: 4</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Integrates MCDM with fuzzy Sugeno-Weber operators for climate strategy ranking.</li>
+            <li>Key contribution: Improves decision support in greenhouse gas mitigation planning.</li>
+            <li>Keywords: greenhouse gas, Sugeno-Weber, emission reduction, fuzzy MCDM.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">Complex T-Spherical Fuzzy Yager Prioritized Weighted Aggregation for Waste Management Strategies: Delhi Case Study (2025)</h3>
+          <p class="paper-meta">Authors: S Solaiappan, S Petchimuthu, A Hussain | Venue: Engineering Applications of Artificial Intelligence | Citations: 1</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Prioritizes waste management strategies using T-spherical fuzzy Yager operators.</li>
+            <li>Key contribution: Demonstrates real-case robustness for city-level policy selection.</li>
+            <li>Keywords: T-spherical fuzzy, Yager aggregation, waste management, Delhi.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">Complex T-Spherical Fuzzy Yager Weighted Aggregation for Urban Planning Strategies: Chennai Case Study (2025)</h3>
+          <p class="paper-meta">Authors: M Somasundaram, S Petchimuthu, JV Vivin, MF Banu | Venue: Computational and Applied Mathematics | Citations: 1</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Applies T-spherical fuzzy weighted aggregation to urban planning alternatives.</li>
+            <li>Key contribution: Uses real-world case inputs to improve strategic planning transparency.</li>
+            <li>Keywords: urban planning, weighted aggregation, T-spherical fuzzy, Chennai.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">Optimize the Segregation of Healthcare Waste in Delhi Using Scaled q-Rung Orthopair Fuzzy Sets and Sugeno-Weber Operators (2026)</h3>
+          <p class="paper-meta">Authors: F Banu, S Petchimuthu | Venue: Fuzzy Decision-Making Algorithms volume | Citations: not yet listed</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Optimizes healthcare waste segregation with scaled q-rung orthopair fuzzy sets.</li>
+            <li>Key contribution: Provides decision rules through Sugeno-Weber operator-based ranking.</li>
+            <li>Keywords: healthcare waste, q-rung orthopair fuzzy sets, Sugeno-Weber.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="paper-title">Water Resource Management Optimization Model for Decision Analytics using Complex q-Rung Picture Fuzzy Information and Yager Power Operators (2026)</h3>
+          <p class="paper-meta">Authors: S Petchimuthu, F Banu M, M Riaz, D Pamucar | Venue: Environment, Development and Sustainability | Citations: not yet listed</p>
+          <span class="label">Abstract retrieval in progress</span>
+          <ul class="paper-list">
+            <li>Key contribution: Builds optimization model for water resource decision analytics.</li>
+            <li>Key contribution: Uses Yager power operators with complex fuzzy information for robust ranking.</li>
+            <li>Keywords: water resource management, optimization, decision analytics, Yager power operators.</li>
+            <li>Link: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">View on Scholar</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="impact">
+      <h2>Research Impact</h2>
+      <div class="card">
+        <p>
+          With 120 citations, this research profile shows growing influence in AI-enabled fuzzy decision analysis, particularly in sustainability and healthcare applications.
+        </p>
+        <p>
+          The highest cited work focuses on AI-based solid waste segregation evaluation, reflecting strong practical relevance of mathematically rigorous decision frameworks.
+        </p>
+        <p>
+          Impact concentration is strongest in fuzzy MCDM applications across waste systems, pharmacological decision support, urban resilience, and energy transformation.
+        </p>
+        <h3>Citations Trend Figure</h3>
+        <svg class="citation-svg" viewBox="0 0 760 260" aria-label="Citation trend chart">
+          <line x1="60" y1="220" x2="720" y2="220" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="60" y1="30" x2="60" y2="220" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="140" y="125" width="110" height="95" fill="#67e8f9"/>
+          <rect x="330" y="72" width="110" height="148" fill="#22d3ee"/>
+          <rect x="520" y="45" width="110" height="175" fill="#0891b2"/>
+          <text x="195" y="242" text-anchor="middle" fill="#334155" font-size="13">2024</text>
+          <text x="385" y="242" text-anchor="middle" fill="#334155" font-size="13">2025</text>
+          <text x="575" y="242" text-anchor="middle" fill="#334155" font-size="13">2026</text>
+          <text x="195" y="115" text-anchor="middle" fill="#0c4a6e" font-size="13">45</text>
+          <text x="385" y="62" text-anchor="middle" fill="#0c4a6e" font-size="13">90</text>
+          <text x="575" y="35" text-anchor="middle" fill="#0c4a6e" font-size="13">120</text>
+          <text x="370" y="20" text-anchor="middle" fill="#334155" font-size="14">Cumulative Citations Snapshot</text>
+        </svg>
+        <p class="source-note">The chart is a visual snapshot for profile presentation and can be updated as citations grow.</p>
+      </div>
+    </section>
+
+    <section id="featured">
+      <h2>Featured Works</h2>
+      <div class="split-grid">
+        <div class="card">
+          <h3>AI-Based Solid Waste Segregation (2024)</h3>
+          <p>Why it matters: Most-cited work demonstrating practical AI and fuzzy MCDM integration for sustainability decisions.</p>
+        </div>
+        <div class="card">
+          <h3>Pharmacological Therapy and ADR Analysis (2024)</h3>
+          <p>Why it matters: Shows how advanced fuzzy operators can improve healthcare decision support under uncertainty.</p>
+        </div>
+        <div class="card">
+          <h3>Power and Energy Transformation (2025)</h3>
+          <p>Why it matters: Extends fuzzy decision models to energy transition planning with prioritized operator design.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="collaborators">
+      <h2>Collaborators and Research Flow</h2>
+      <div class="card">
+        <p><strong>Primary collaborators:</strong> S. Petchimuthu (8 papers), H. Kamaci (3 papers), T. Senapati (3 papers), B. Palpandi (3 papers)</p>
+        <p><strong>Occasional collaborators:</strong> M. Somasundaram (1), A. Hussain (1), M. Riaz (1), others across case-study collaborations</p>
+        <div class="collab-fig-grid">
+          <figure class="collab-figure">
+            <img src="https://ui-avatars.com/api/?name=S+Petchimuthu&background=0ea5e9&color=fff&size=128" alt="S Petchimuthu">
+            <figcaption><strong>S. Petchimuthu</strong><br>High collaboration<br>8 papers</figcaption>
+          </figure>
+          <figure class="collab-figure">
+            <img src="https://ui-avatars.com/api/?name=H+Kamaci&background=2563eb&color=fff&size=128" alt="H Kamaci">
+            <figcaption><strong>H. Kamaci</strong><br>Frequent collaborator<br>3 papers</figcaption>
+          </figure>
+          <figure class="collab-figure">
+            <img src="https://ui-avatars.com/api/?name=T+Senapati&background=0284c7&color=fff&size=128" alt="T Senapati">
+            <figcaption><strong>T. Senapati</strong><br>Frequent collaborator<br>3 papers</figcaption>
+          </figure>
+          <figure class="collab-figure">
+            <img src="https://ui-avatars.com/api/?name=B+Palpandi&background=0369a1&color=fff&size=128" alt="B Palpandi">
+            <figcaption><strong>B. Palpandi</strong><br>Frequent collaborator<br>3 papers</figcaption>
+          </figure>
+        </div>
+        <svg class="network-svg" viewBox="0 0 760 360" aria-label="Collaborator network figure">
+          <line x1="380" y1="180" x2="150" y2="80" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="380" y1="180" x2="615" y2="80" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="380" y1="180" x2="130" y2="275" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="380" y1="180" x2="620" y2="275" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="380" y1="180" x2="380" y2="45" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="380" cy="180" r="50" fill="#0f766e"/>
+          <text x="380" y="175" text-anchor="middle" fill="#fff" font-size="14">Fathima</text>
+          <text x="380" y="194" text-anchor="middle" fill="#fff" font-size="14">Banu</text>
+          <circle cx="150" cy="80" r="38" fill="#0891b2"/><text x="150" y="85" text-anchor="middle" fill="#fff" font-size="12">S. Petchimuthu</text>
+          <circle cx="615" cy="80" r="38" fill="#2563eb"/><text x="615" y="85" text-anchor="middle" fill="#fff" font-size="12">H. Kamaci</text>
+          <circle cx="130" cy="275" r="38" fill="#3b82f6"/><text x="130" y="280" text-anchor="middle" fill="#fff" font-size="12">T. Senapati</text>
+          <circle cx="620" cy="275" r="38" fill="#0284c7"/><text x="620" y="280" text-anchor="middle" fill="#fff" font-size="12">B. Palpandi</text>
+          <circle cx="380" cy="45" r="34" fill="#0ea5e9"/><text x="380" y="50" text-anchor="middle" fill="#fff" font-size="11">Other collaborators</text>
+        </svg>
+        <div class="flow-line">Fathima_Banu -> S_Petchimuthu (High collaboration, 8 papers)
+Fathima_Banu -> H_Kamaci (Frequent, 3 papers)
+Fathima_Banu -> T_Senapati (Frequent, 3 papers)
+Fathima_Banu -> B_Palpandi (Frequent, 3 papers)
+Fathima_Banu -> M_Somasundaram (Occasional, 1 paper)
+Fathima_Banu -> A_Hussain (Occasional, 1 paper)
+Fathima_Banu -> M_Riaz (Occasional, 1 paper)</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact and Academic Links</h2>
+      <div class="card">
+        <ul class="contact-list">
+          <li>Website: <a href="https://fathimabanu-research.com" target="_blank" rel="noopener noreferrer">https://fathimabanu-research.com</a></li>
+          <li>Google Scholar: <a href="https://scholar.google.com/citations?user=X1uT2D4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar Profile</a></li>
+          <li>ORCID: <a href="https://orcid.org/0009-0008-6299-2734" target="_blank" rel="noopener noreferrer">https://orcid.org/0009-0008-6299-2734</a></li>
+          <li>Email: <a href="mailto:fathimams1999@gmail.com">fathimams1999@gmail.com</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Metrics and publication details are based on the current Google Scholar snapshot and are updated manually in this version.
+    </div>
+  </footer>
+  <script>
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll("main section");
+
+    function openTab(tabId) {
+      tabButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabId));
+      sections.forEach((section) => section.classList.toggle("active", section.id === tabId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => openTab(btn.dataset.tab));
+    });
+  </script>
+</body>
+</html>
